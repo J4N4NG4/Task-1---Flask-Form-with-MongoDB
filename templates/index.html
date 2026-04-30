@@ -1,61 +1,113 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <title>Submit Task</title>
+    <meta charset="UTF-8">
+    <title>Task Submission</title>
 
- <style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: sans-serif;
-            max-width: 350px;
-            margin: 40px auto;
-            padding: 20px;
-            line-height: 1.6;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            color: #fff;
         }
 
         h2 {
             text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
         }
 
-        input, textarea, button {
-            display: block;
+        input, textarea {
             width: 100%;
-            margin-bottom: 12px;
-            padding: 8px;
-            box-sizing: border-box;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #ddd;
+        }
+
+        input:focus,
+        textarea:focus {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 80px;
         }
 
         button {
-            background-color: #007bff;
-            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
             border: none;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         button:hover {
-            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 114, 255, 0.4);
         }
 
         #responseMsg {
             text-align: center;
+            margin-top: 10px;
             font-weight: bold;
         }
     </style>
-
 </head>
 
 <body>
-    <h2>Task Submission</h2>
-    <form id="taskForm">
-        <input type="text" id="name" placeholder="Your Name" required><br>
-        <input type="email" id="email" placeholder="Your Email" required><br>
-        <input type="text" id="title" placeholder="Task Title" required><br>
-        <textarea id="description" placeholder="Task Description" required></textarea><br>
-        <input type="date" id="dueDate" required><br>
-        <button type="submit">Submit</button>
-    </form>
-    <p id="responseMsg"></p>
+    <div class="container">
+        <h2>Task Submission</h2>
+
+        <form id="taskForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" id="title" placeholder="Task Title" required>
+            <textarea id="description" placeholder="Task Description" required></textarea>
+            <input type="date" id="dueDate" required>
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="responseMsg"></p>
+    </div>
+
     <script src="/static/script.js"></script>
 </body>
-
 </html>
